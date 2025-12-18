@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>BRAWL VS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- AUTH: LOGOWANIE / REJESTRACJA -->
+    <div id="screen-auth" class="screen">
+        <div class="panel panel-auth">
+            <h1 class="logo">BRAWL VS</h1>
+            <div class="auth-tabs">
+                <button id="tabLogin" class="auth-tab active">Zaloguj się</button>
+                <button id="tabRegister" class="auth-tab">Rejestracja</button>
+            </div>
+
+            <!-- LOGIN -->
+            <div id="authLogin" class="auth-section">
+                <label class="input-label">Nick</label>
+                <input id="loginNick" type="text" maxlength="12" placeholder="Twój nick">
+
+                <label class="input-label">Hasło</label>
+                <input id="loginPassword" type="password" maxlength="30" placeholder="Twoje hasło">
+
+                <button id="btnLogin" class="btn primary big">Zaloguj</button>
+                <p id="loginError" class="error"></p>
+            </div>
+
+            <!-- REJESTRACJA -->
+            <div id="authRegister" class="auth-section hidden">
+                <label class="input-label">Nick</label>
+                <input id="regNick" type="text" maxlength="12" placeholder="Twój nick">
+
+                <label class="input-label">Hasło</label>
+                <input id="regPassword" type="password" maxlength="30" placeholder="Twoje hasło">
+
+                <button id="btnRegister" class="btn primary big">Stwórz konto</button>
+                <p id="regError" class="error"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MENU GŁÓWNE (LOBBY JAK BRAW STARS) -->
+    <div id="screen-menu" class="screen hidden">
+        <div class="panel panel-menu">
+            <!-- GÓRA -->
+            <div class="menu-top">
+                <div class="menu-logo-box">
+                    <h1 class="logo">BRAWL VS</h1>
+                    <p class="subtitle">
+                        Witaj, <span id="menuNick"></span>!
+                    </p>
+                </div>
+
+                <div class="menu-stats">
+                    <div class="profile-chip">
+                        <span class="label">Poziom</span>
+                        <span id="accountLevel">1</span>
+                    </div>
+                    <div class="profile-chip currency-chip">
+                        <span class="label">Monety</span>
+                        <span id="accountCoins">0</span>
+                    </div>
+                    <div class="profile-chip trophies-chip">
+                        <span class="label">Pucharki</span>
+                        <span id="accountTrophies">0</span>
+                    </div>
+                    <div class="profile-chip">
+                        <span class="label">Karnet</span>
+                        <span id="premiumState">Free</span>
+                    </div>
+
+                    <button id="btnEmblem" class="emblem-btn" title="Zmień logo profilu">
+                        <span id="emblemIcon">★</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ŚRODEK – WYBRANY BRAWLER -->
+            <div class="menu-center">
+                <div class="brawler-display">
+                    <div id="brawlerCircle" class="brawler-circle"></div>
+                    <div class="brawler-info-main">
+                        <div class="brawler-name-main" id="menuBrawlerName">Basic Brawler</div>
+                        <div class="brawler-desc-main" id="menuBrawlerDesc">Zbalansowany wojownik.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DÓŁ I PRAWA STRONA -->
+            <div class="menu-bottom-layout">
+                <!-- GRAJ -->
+                <div class="menu-bottom-left">
+                    <button id="btnPlay" class="btn primary btn-play">
+                        GRAJ
+                    </button>
+                </div>
+
+                <!-- BRAWLERY + SKLEP -->
+                <div class="menu-right-buttons">
+                    <button id="btnBrawlers" class="btn secondary btn-side">
+                        BRAWLERY
+                    </button>
+                    <button id="btnShop" class="btn secondary btn-side">
+                        SKLEP (SKINY)
+                    </button>
+                </div>
+
+                <!-- KARNET -->
+                <div class="menu-bottom-right">
+                    <button id="btnPass" class="btn secondary btn-pass">
+                        KARNET
+                    </button>
+                </div>
+            </div>
+
+            <div class="menu-footer">
+                <button id="btnLogout" class="btn ghost small">Wyloguj</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- WYBÓR TRYBU (na razie tylko Gem Grab Solo vs boty) -->
+    <div id="screen-modes" class="screen hidden">
+        <div class="panel">
+            <button class="btn ghost back" id="btnBackToMenu">← Wróć</button>
+            <h2>Tryby gry</h2>
+            <p class="subtitle small">Na start masz Gem Grab Solo vs boty.</p>
+
+            <div class="mode-list">
+                <button id="btnModeGemGrab" class="mode-card active">
+                    <div class="mode-title">Gem Grab Solo</div>
+                    <div class="mode-desc">Zbieraj kryształy i utrzymaj przewagę nad botami.</div>
+                </button>
+
+                <div class="mode-card disabled">
+                    <div class="mode-title">Duo (wkrótce)</div>
+                    <div class="mode-desc">2 vs boty.</div>
+                </div>
+
+                <div class="mode-card disabled">
+                    <div class="mode-title">Trio (wkrótce)</div>
+                    <div class="mode-desc">3 vs boty.</div>
+                </div>
+            </div>
+
+            <button id="btnStartMatch" class="btn primary big">
+                Zagraj Gem Grab
+            </button>
+        </div>
+    </div>
+
+    <!-- BRAWLERY -->
+    <div id="screen-brawlers" class="screen hidden">
+        <div class="panel">
+            <button class="btn ghost back" id="btnBackFromBrawlers">← Wróć</button>
+            <h2>Brawlery</h2>
+            <p class="subtitle small">Wybierz brawlera, którego chcesz używać.</p>
+
+            <div class="brawlers-grid" id="brawlersGrid">
+                <!-- JS -->
+            </div>
+
+            <p id="brawlersInfo" class="info"></p>
+        </div>
+    </div>
+
+    <!-- SKLEP (skiny) -->
+    <div id="screen-shop" class="screen hidden">
+        <div class="panel">
+            <button class="btn ghost back" id="btnBackFromShop">← Wróć</button>
+            <h2>Sklep (skiny)</h2>
+            <p class="subtitle small">
+                Kupuj nowe skiny za monety. Monety: <span id="shopCoins">0</span>
+            </p>
+
+            <div class="shop-grid" id="shopGrid">
+                <!-- JS -->
+            </div>
+
+            <p id="shopInfo" class="info"></p>
+        </div>
+    </div>
+
+    <!-- KARNET -->
+    <div id="screen-pass" class="screen hidden">
+        <div class="panel">
+            <button class="btn ghost back" id="btnBackFromPass">← Wróć</button>
+            <h2>Karnet BRAWL VS</h2>
+            <p class="subtitle small">
+                Graj mecze, zdobywaj <strong>Pass XP</strong> i odblokowuj nagrody.
+            </p>
+
+            <div class="pass-header">
+                <div>
+                    <div class="pass-xp-bar">
+                        <div id="passXpFill" class="pass-xp-fill"></div>
+                    </div>
+                    <p class="subtitle small">
+                        Pass XP: <span id="passXp">0</span> / <span id="passXpMax">100</span>
+                    </p>
+                </div>
+                <div class="pass-premium-box">
+                    <div class="subtitle small">Karnet Premium</div>
+                    <button id="btnBuyPremium" class="btn small primary">
+                        Kup za 1000 monet
+                    </button>
+                    <div id="premiumInfo" class="info small"></div>
+                </div>
+            </div>
+
+            <div class="pass-grid" id="passGrid">
+                <!-- JS -->
+            </div>
+
+            <p id="passInfo" class="info"></p>
+        </div>
+    </div>
+
+    <!-- GRA – GEM GRAB -->
+    <div id="screen-game" class="screen hidden">
+        <div class="ui-top">
+            <div class="ui-left">
+                <div class="ui-box">
+                    <div class="ui-label">HP</div>
+                    <div class="hp-bar">
+                        <div id="hp-fill" class="hp-fill"></div>
+                    </div>
+                    <div id="hp-text" class="hp-text">100 / 100</div>
+                </div>
+                <div class="ui-box">
+                    <div class="ui-label">Kryształy</div>
+                    <div id="gems" class="big-number">0</div>
+                </div>
+                <div class="ui-box">
+                    <div class="ui-label">Wynik</div>
+                    <div id="score" class="big-number small-number">0</div>
+                </div>
+            </div>
+            <div class="ui-right">
+                <div class="ui-box">
+                    <div class="ui-label">Wrogowie</div>
+                    <div id="enemies" class="big-number">0</div>
+                </div>
+                <div class="ui-box small">
+                    <div class="ui-label">Mapa</div>
+                    <div id="mapName" class="controls">–</div>
+                </div>
+                <button id="btnExitMatch" class="btn ghost small">
+                    Wyjdź
+                </button>
+            </div>
+        </div>
+
+        <canvas id="gameCanvas" width="1200" height="675"></canvas>
+
+        <!-- Trening -->
+        <div id="trainingOverlay" class="center-message hidden">
+            <h2>Trening Gem Grab</h2>
+            <p>WASD – ruch • Mysz – celowanie • LPM – strzał</p>
+            <p>Zbieraj kryształy, uważaj na boty. Po kilku killach trening się kończy.</p>
+            <button id="btnStartTraining" class="btn primary">OK, lecimy</button>
+        </div>
+
+        <!-- Koniec rundy -->
+        <div id="endOverlay" class="center-message hidden">
+            <h2>Koniec rundy</h2>
+            <p>Twoje kryształy: <span id="finalGems">0</span></p>
+            <p>Twoje kille: <span id="finalScore">0</span></p>
+            <p>Zdobyte monety: <span id="earnedCoins">0</span></p>
+            <p>Pass XP: <span id="earnedPassXp">0</span></p>
+            <button id="btnBackToMenuFromEnd" class="btn primary">Do menu</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
